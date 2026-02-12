@@ -1,0 +1,961 @@
+paths:
+  /categories:
+    get:
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoryGet'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - Categories
+    post:
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryPost'
+      tags:
+        - Categories
+    put:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryPut'
+      tags:
+        - Categories
+    delete:
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - Categories
+  /products:
+    get:
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProductGet'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - Products
+    post:
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductPost'
+      tags:
+        - Products
+    put:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProductPut'
+      tags:
+        - Products
+    delete:
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - Products
+  /getCartItems:
+    get:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CartGet'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - Cart_Items
+  /addToCart:
+    post:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Query'
+      tags:
+        - Cart_Items
+  /removeFromCart:
+    delete:
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - Cart_Items
+  /cart/updateQuantity/{cart_item_id}:
+    put:
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - Cart_Items
+    parameters:
+      - in: path
+        name: cart_item_id
+        required: true
+        schema:
+          type: string
+          minLength: 1
+  /getOrders:
+    get:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OrderGet'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - OrdersAndSummary
+  /placeOrder:
+    post:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OrderPost'
+      tags:
+        - OrdersAndSummary
+  /checkout:
+    post:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - OrdersAndSummary
+  /summary:
+    get:
+      responses:
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - OrdersAndSummary
+  /export/products:
+    get:
+      responses:
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - OrdersAndSummary
+  /CategoryRequests:
+    get:
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: false
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CategoryRequestsGet'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - ManagerRequestsAndCategoeyRequests
+    post:
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryRequestsPost'
+      tags:
+        - ManagerRequestsAndCategoeyRequests
+    put:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CategoryRequestsPut'
+      tags:
+        - ManagerRequestsAndCategoeyRequests
+    delete:
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - ManagerRequestsAndCategoeyRequests
+  /SignUpRequests:
+    get:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SignUpRequestsGet'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - ManagerRequestsAndCategoeyRequests
+    post:
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignUpRequestsPost'
+      tags:
+        - ManagerRequestsAndCategoeyRequests
+    put:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignUpRequestsPut'
+      tags:
+        - ManagerRequestsAndCategoeyRequests
+    delete:
+      parameters:
+        - in: query
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - ManagerRequestsAndCategoeyRequests
+  /register:
+    post:
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+      tags:
+        - Authentication
+  /login:
+    post:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatusMessage'
+        '422':
+          $ref: '#/components/responses/UNPROCESSABLE_ENTITY'
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Login'
+      tags:
+        - Authentication
+  /check_login:
+    get:
+      responses:
+        default:
+          $ref: '#/components/responses/DEFAULT_ERROR'
+      tags:
+        - Authentication
+info:
+  title: Grocery Store Rest API
+  version: v1
+tags:
+  - name: Categories
+    description: Operations on Categories
+  - name: Products
+    description: Operations on Product
+  - name: Cart_Items
+    description: Oprations on Cart
+  - name: OrdersAndSummary
+    description: Oprations on Orders and Summary
+  - name: ManagerRequestsAndCategoeyRequests
+    description: Operations on Requests send by Manager to the admin
+  - name: Authentication
+    description: User Authentication
+openapi: 3.0.3
+components:
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: Error code
+        errors:
+          type: object
+          description: Errors
+        message:
+          type: string
+          description: Error message
+        status:
+          type: string
+          description: Error name
+    PaginationMetadata:
+      type: object
+      properties:
+        total:
+          type: integer
+        total_pages:
+          type: integer
+        first_page:
+          type: integer
+        last_page:
+          type: integer
+        page:
+          type: integer
+        previous_page:
+          type: integer
+        next_page:
+          type: integer
+    ProductGet:
+      type: object
+      properties:
+        price_per_unit:
+          type: integer
+        expiry_date:
+          type: string
+        stock:
+          type: integer
+        name:
+          type: string
+        category_id:
+          type: integer
+        id:
+          type: integer
+        unit:
+          type: string
+      required:
+        - category_id
+        - expiry_date
+        - id
+        - name
+        - price_per_unit
+        - stock
+        - unit
+    CategoryGet:
+      type: object
+      properties:
+        id:
+          type: string
+        manager_id:
+          type: integer
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductGet'
+        name:
+          type: string
+      required:
+        - id
+        - manager_id
+        - name
+    CategoryPost:
+      type: object
+      properties:
+        name:
+          type: string
+      required:
+        - name
+    StatusMessage:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+    CategoryPut:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+      required:
+        - id
+        - name
+    ProductPost:
+      type: object
+      properties:
+        price_per_unit:
+          type: integer
+        expiry_date:
+          type: string
+        stock:
+          type: integer
+        name:
+          type: string
+        category_id:
+          type: integer
+        unit:
+          type: string
+      required:
+        - category_id
+        - name
+        - price_per_unit
+        - stock
+        - unit
+    ProductPut:
+      type: object
+      properties:
+        price_per_unit:
+          type: integer
+        expiry_date:
+          type: string
+        stock:
+          type: integer
+        name:
+          type: string
+        category_id:
+          type: integer
+        id:
+          type: integer
+        unit:
+          type: string
+      required:
+        - id
+    CartGet:
+      type: object
+      properties:
+        total:
+          type: number
+        user_id:
+          type: integer
+        id:
+          type: string
+          readOnly: true
+        quantity:
+          type: integer
+        product:
+          $ref: '#/components/schemas/ProductGet'
+      required:
+        - quantity
+        - total
+        - user_id
+    Query:
+      type: object
+      properties:
+        id:
+          type: string
+      required:
+        - id
+    OrderGet:
+      type: object
+      properties:
+        id:
+          type: string
+          readOnly: true
+        total:
+          type: number
+        num_items:
+          type: integer
+        placed_on:
+          type: string
+      required:
+        - num_items
+        - placed_on
+        - total
+    OrderPost:
+      type: object
+      properties:
+        total:
+          type: number
+        product_id:
+          type: integer
+        num_items:
+          type: integer
+      required:
+        - num_items
+        - product_id
+        - total
+    CategoryRequestsGet:
+      type: object
+      properties:
+        manager_id:
+          type: integer
+        status:
+          type: string
+        name:
+          type: string
+        category_id:
+          type: integer
+        id:
+          type: integer
+        sended_on:
+          type: string
+        request_type:
+          type: string
+      required:
+        - id
+        - manager_id
+        - name
+        - request_type
+        - sended_on
+        - status
+    CategoryRequestsPost:
+      type: object
+      properties:
+        request_type:
+          type: string
+        name:
+          type: string
+        category_id:
+          type: integer
+      required:
+        - name
+        - request_type
+    CategoryRequestsPut:
+      type: object
+      properties:
+        id:
+          type: integer
+        status:
+          type: string
+      required:
+        - id
+        - status
+    SignUpRequestsGet:
+      type: object
+      properties:
+        status:
+          type: string
+        email:
+          type: string
+        id:
+          type: integer
+        password:
+          type: string
+        sended_on:
+          type: string
+      required:
+        - email
+        - id
+        - password
+        - sended_on
+        - status
+    SignUpRequestsPost:
+      type: object
+      properties:
+        role:
+          type: string
+        password:
+          type: string
+        email:
+          type: string
+      required:
+        - email
+        - password
+        - role
+    SignUpRequestsPut:
+      type: object
+      properties:
+        id:
+          type: integer
+        status:
+          type: string
+      required:
+        - id
+        - status
+    Register:
+      type: object
+      properties:
+        role:
+          type: string
+        password:
+          type: string
+        email:
+          type: string
+      required:
+        - email
+        - password
+    Login:
+      type: object
+      properties:
+        role:
+          type: string
+        password:
+          type: string
+        email:
+          type: string
+      required:
+        - email
+        - password
+        - role
+  responses:
+    UNPROCESSABLE_ENTITY:
+      description: Unprocessable Entity
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    DEFAULT_ERROR:
+      description: Default error response
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
